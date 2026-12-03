@@ -6,6 +6,13 @@ labels:
 - Military
 - Bell
 - Huey
+AssetOrigin:
+  serializedVersion: 1
+  productId: 9472
+  packageName: Military Helicopter II
+  packageVersion: 1.2
+  assetPath: Assets/Helicopter/Helicopter.fbx
+  uploadId: 13323
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable:
@@ -132,7 +139,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 0
     fileIdsGeneration: 1
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -191,10 +198,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 9472
-  packageName: Military Helicopter II
-  packageVersion: 1.2
-  assetPath: Assets/Helicopter/Helicopter.fbx
-  uploadId: 13323

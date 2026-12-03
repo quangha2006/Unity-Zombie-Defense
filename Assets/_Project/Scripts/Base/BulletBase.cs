@@ -13,7 +13,7 @@ public class BulletBase : MonoBehaviour
 
     private Vector3 lastPosition;
     private float traveledDistance = 0f;
-
+    protected RaycastHit[] hitCache = new RaycastHit[5];
 
     protected virtual void Update()
     {
@@ -37,8 +37,11 @@ public class BulletBase : MonoBehaviour
         //RaycastHit hit;
         //Debug.DrawLine(lastPosition, currentPosition, Color.red, 100.0f);
         var ray = new Ray(lastPosition, (currentPosition - lastPosition).normalized);
-        if (Physics.SphereCast(ray, bulletRadius, out hit, distanceThisFrame, hitMask))
+        var hitcount = Physics.SphereCastNonAlloc(ray, bulletRadius, hitCache, distanceThisFrame, hitMask);
+        //if (Physics.SphereCast(ray, bulletRadius, out hit, distanceThisFrame, hitMask))
+        if (hitcount > 0)
         {
+            hit = hitCache[0];
             if (hit.collider.CompareTag("Zombie"))
             {
                 IDamageable damageable = hit.collider.GetComponent<IDamageable>();
@@ -55,6 +58,10 @@ public class BulletBase : MonoBehaviour
                 ParticlePool.Instance.PlayFX(ParticleType.HitWall, hit.point, particleRotation);
                 return true;
             }
+        }
+        else
+        {
+            hit = default(RaycastHit);
         }
 
         transform.position = currentPosition;
